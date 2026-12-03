@@ -1,5 +1,6 @@
 package com.juliodias.primeiro_spring.service;
 
+import com.juliodias.primeiro_spring.common.ProdutoNaoEncontradoException;
 import com.juliodias.primeiro_spring.dto.ProdutoRequest;
 import com.juliodias.primeiro_spring.dto.ProdutoResponse;
 import com.juliodias.primeiro_spring.entity.Produto;
@@ -23,7 +24,9 @@ public class ProdutoService {
 
         Optional<Produto> optional = produtoRepository.findById(id);
 
-        Produto produto = optional.orElseThrow();
+        Produto produto = optional.orElseThrow(
+                () -> new ProdutoNaoEncontradoException("Produto não encontrado")
+        );
 
         return new ProdutoResponse(produto.getId(), produto.getNome(), produto.getPreco());
 
@@ -73,7 +76,9 @@ public class ProdutoService {
 
         Optional<Produto> optional = produtoRepository.findById(id);
 
-        Produto produto = optional.orElseThrow();
+        Produto produto = optional.orElseThrow(
+                () -> new ProdutoNaoEncontradoException("Produto não existe para ser excluído")
+        );
 
         produtoRepository.delete(produto);
     }
