@@ -3,6 +3,7 @@ package com.juliodias.primeiro_spring.controller;
 import com.juliodias.primeiro_spring.dto.ProdutoRequest;
 import com.juliodias.primeiro_spring.dto.ProdutoResponse;
 import com.juliodias.primeiro_spring.service.ProdutoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,13 +30,13 @@ public class ProdutoController {
 
     @PostMapping("/produtos")
     @ResponseStatus(HttpStatus.CREATED)
-    public ProdutoResponse cadastraProdutos(@RequestBody ProdutoRequest requestBody) {
+    public ProdutoResponse cadastraProdutos(@Valid @RequestBody ProdutoRequest requestBody) {
         return produtoService.cadastro(requestBody);
     }
 
     @PutMapping("/produtos/{id}")
     public ProdutoResponse atualizarProduto(@PathVariable Long id,
-                                            @RequestBody ProdutoRequest requestBody ) {
+                                            @Valid @RequestBody ProdutoRequest requestBody ) {
         return produtoService.atualizar(id,requestBody);
     }
 
