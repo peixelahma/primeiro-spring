@@ -6,6 +6,7 @@ import com.juliodias.primeiro_spring.dto.ProdutoRequest;
 import com.juliodias.primeiro_spring.dto.ProdutoResponse;
 import com.juliodias.primeiro_spring.entity.Produto;
 import com.juliodias.primeiro_spring.repository.ProdutoRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ public class ProdutoService {
         this.produtoRepository = produtoRepository;
     }
 
+    @Transactional(readOnly = true)
     public ProdutoResponse findById(Long id){
 
         Optional<Produto> optional = produtoRepository.findById(id);
@@ -33,6 +35,7 @@ public class ProdutoService {
 
     }
 
+    @Transactional(readOnly = true)
     public List<ProdutoResponse>  list() {
 
         List<Produto> produtos = produtoRepository.findAll();
@@ -56,6 +59,7 @@ public class ProdutoService {
                 produtoSalvo.getPreco());
     }
 
+    @Transactional
     public ProdutoResponse atualizar(Long id, ProdutoRequest request) {
 
         Optional<Produto> optional  = produtoRepository.findById(id);
@@ -72,7 +76,7 @@ public class ProdutoService {
                 produtoSalvo.getPreco());
     }
 
-
+    @Transactional
     public void excluir(Long id) {
 
         Optional<Produto> optional = produtoRepository.findById(id);
@@ -84,6 +88,7 @@ public class ProdutoService {
         produtoRepository.delete(produto);
     }
 
+    @Transactional
     public ProdutoResponse atualizarParcial (
             Long id,
             ProdutoAtualizacaoRequest request
