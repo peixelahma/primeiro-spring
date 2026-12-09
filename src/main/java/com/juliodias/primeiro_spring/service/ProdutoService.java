@@ -1,6 +1,7 @@
 package com.juliodias.primeiro_spring.service;
 
 import com.juliodias.primeiro_spring.common.ProdutoNaoEncontradoException;
+import com.juliodias.primeiro_spring.dto.ProdutoAtualizacaoRequest;
 import com.juliodias.primeiro_spring.dto.ProdutoRequest;
 import com.juliodias.primeiro_spring.dto.ProdutoResponse;
 import com.juliodias.primeiro_spring.entity.Produto;
@@ -81,5 +82,31 @@ public class ProdutoService {
         );
 
         produtoRepository.delete(produto);
+    }
+
+    public ProdutoResponse atualizarParcial (
+            Long id,
+            ProdutoAtualizacaoRequest request
+    ){
+        Optional<Produto> optional = produtoRepository.findById(id);
+
+        Produto produto = optional.orElseThrow(
+                () -> new ProdutoNaoEncontradoException("Produto não existe para ser alterado")
+        );
+
+        if ( request.nome() != null ) {
+            produto.atualizarNome(request.nome());
+        }
+
+        if ( request.preco() != null ) {
+            produto.atualizarPreco(request.preco());
+        }
+        produtoRepository.save(produto);
+
+        return new ProdutoResponse(
+                produto.getId(),
+                produto.getNome(),
+                produto.getPreco()
+        );
     }
 }

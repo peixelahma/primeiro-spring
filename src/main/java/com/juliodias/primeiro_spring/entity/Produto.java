@@ -2,6 +2,8 @@ package com.juliodias.primeiro_spring.entity;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "produtos")
 public class Produto {
@@ -38,5 +40,12 @@ public class Produto {
         return preco;
     }
 
+    public void atualizarNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void atualizarPreco (BigDecimal preco) {
+        this.preco = preco.doubleValue();
+    }
 
 }

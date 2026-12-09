@@ -1,5 +1,6 @@
 package com.juliodias.primeiro_spring.controller;
 
+import com.juliodias.primeiro_spring.dto.ProdutoAtualizacaoRequest;
 import com.juliodias.primeiro_spring.dto.ProdutoRequest;
 import com.juliodias.primeiro_spring.dto.ProdutoResponse;
 import com.juliodias.primeiro_spring.service.ProdutoService;
@@ -44,5 +45,12 @@ public class ProdutoController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deletarProduto (@PathVariable Long id) {
         produtoService.excluir(id);
+    }
+
+
+    @PatchMapping("/produtos/{id}")
+    public ProdutoResponse atualizarParcialProduto (@PathVariable Long id,
+                                                    @RequestBody ProdutoAtualizacaoRequest request) {
+        return produtoService.atualizarParcial(id, request);
     }
 }
