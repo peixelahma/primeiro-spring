@@ -16,8 +16,13 @@ public class Pedido {
 
     private LocalDateTime data;
 
-    @OneToMany(mappedBy = "pedido")
-    private List<ItemPedido> itens = new ArrayList<>();
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL)
+    private List<ItemPedido> itemPedido = new ArrayList<>();
 
     protected Pedido() {}
+
+    public void adicionarItem(ItemPedido item) {
+        itemPedido.add(item);
+        item.setPedido(this);
+    }
 }

@@ -21,4 +21,9 @@ public class ItemPedido {
     private Pedido pedido;
 
     protected ItemPedido() {}
+
+    void setPedido(Pedido pedido) {
+        this.pedido = pedido;
+    }
+
 }
