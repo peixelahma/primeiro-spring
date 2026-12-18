@@ -1,7 +1,6 @@
 package com.juliodias.primeiro_spring.entity;
 
 import jakarta.persistence.*;
-import org.springframework.data.annotation.Id;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -19,10 +18,14 @@ public class Pedido {
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL)
     private List<ItemPedido> itemPedido = new ArrayList<>();
 
-    protected Pedido() {}
+    public Pedido() {}
 
     public void adicionarItem(ItemPedido item) {
         itemPedido.add(item);
         item.setPedido(this);
+    }
+
+    public void setDataCriacao(LocalDateTime dateTime) {
+        this.data = dateTime;
     }
 }

@@ -1,11 +1,11 @@
 package com.juliodias.primeiro_spring.entity;
 
 import jakarta.persistence.*;
-import org.springframework.data.annotation.Id;
 
 @Entity
 @Table(name = "item_pedido")
 public class ItemPedido {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -22,7 +22,12 @@ public class ItemPedido {
 
     protected ItemPedido() {}
 
-    void setPedido(Pedido pedido) {
+    public ItemPedido (Produto produto, Integer quantidade) {
+        this.produto = produto;
+        this.quantidade = quantidade;
+    }
+
+    public void setPedido(Pedido pedido) {
         this.pedido = pedido;
     }
 
