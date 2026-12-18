@@ -2,7 +2,9 @@ package com.juliodias.primeiro_spring.service;
 
 import com.juliodias.primeiro_spring.common.ProdutoNaoEncontradoException;
 import com.juliodias.primeiro_spring.dto.ItemPedidoRequest;
+import com.juliodias.primeiro_spring.dto.ItemPedidoResponse;
 import com.juliodias.primeiro_spring.dto.PedidoRequest;
+import com.juliodias.primeiro_spring.dto.PedidoResponse;
 import com.juliodias.primeiro_spring.entity.ItemPedido;
 import com.juliodias.primeiro_spring.entity.Pedido;
 import com.juliodias.primeiro_spring.entity.Produto;
@@ -12,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -27,7 +30,7 @@ public class PedidoService {
     }
 
     @Transactional
-    public void cadastrar(PedidoRequest pedidoRequest) {
+    public PedidoResponse cadastrar(PedidoRequest pedidoRequest) {
 
         Pedido pedido = new Pedido();
         pedido.setDataCriacao(LocalDateTime.now());
@@ -44,6 +47,18 @@ public class PedidoService {
             ItemPedido itemPedido = new ItemPedido(produto, itens.quantidade());
             pedido.adicionarItem(itemPedido);
         }
-        pedidoRepository.save(pedido);
+        Pedido pedidoSalvo = pedidoRepository.save(pedido);
+
+        List<ItemPedidoResponse> itensResponse = pedidoSalvo.itemPedido()
+                .stream()
+                .map(item -> new ItemPedidoResponse(
+                        item.getProduto().getId(),
+                        item.getProduto().getNome(),
+                        item.getQuantidade(),
+                        item.getProduto().getPreco()
+                ))
+                .toList();
+
+        return new PedidoResponse(pedido.getId(), pedido.getData(), itensResponse);
     }
 }

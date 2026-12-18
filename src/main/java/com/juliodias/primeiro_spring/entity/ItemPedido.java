@@ -31,4 +31,11 @@ public class ItemPedido {
         this.pedido = pedido;
     }
 
+    public Integer getQuantidade() {
+        return quantidade;
+    }
+
+    public Produto getProduto() {
+        return produto;
+    }
 }

@@ -1,6 +1,7 @@
 package com.juliodias.primeiro_spring.controller;
 
 import com.juliodias.primeiro_spring.dto.PedidoRequest;
+import com.juliodias.primeiro_spring.dto.PedidoResponse;
 import com.juliodias.primeiro_spring.service.PedidoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -20,8 +21,8 @@ public class PedidoController {
 
     @PostMapping("/pedidos")
     @ResponseStatus(HttpStatus.CREATED)
-    public String cadastraProdutos(@Valid @RequestBody PedidoRequest pedidoRequest) {
-        pedidoService.cadastrar(pedidoRequest);
-        return "Pedido criado com sucesso.";
+    public PedidoResponse cadastraProdutos(@Valid @RequestBody PedidoRequest pedidoRequest) {
+
+        return pedidoService.cadastrar(pedidoRequest);
     }
 }

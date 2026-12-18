@@ -28,4 +28,16 @@ public class Pedido {
     public void setDataCriacao(LocalDateTime dateTime) {
         this.data = dateTime;
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public LocalDateTime getData() {
+        return data;
+    }
+
+    public List<ItemPedido> itemPedido() {
+        return itemPedido;
+    }
 }
